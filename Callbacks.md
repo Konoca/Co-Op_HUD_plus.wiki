@@ -11,16 +11,20 @@ Examples of almost all callbacks can be found in `coopHUDplus_compatabilities/`
 ## Examples
 Take note of how the function definition uses `.` instead of `:`. Using a semicolon will cause the first parameter to not be given to the function.
 ```
-function MyMod.DeleteAllHearts(health, pEntity)
-    health.hearts = {}
+function MyMod.DeleteAllHearts(hearts, _, _)
+    for i = 1, #hearts, 1 do
+        hearts[i] = nil
+    end
 end
 
 CoopHUDplus.Utils.AddPriorityCallback(MyMod.Name, CoopHUDplus.Callbacks.PRE_HEALTH_RENDER, CallbackPriority.IMPORTANT, MyMod.DeleteAllHearts)
 ```
 or
 ```
-local function DeleteAllHearts(health, pEntity)
-    health.hearts = {}
+local function DeleteAllHearts(hearts, _, _)
+    for i = 1, #hearts, 1 do
+        hearts[i] = nil
+    end
 end
 
 CoopHUDplus.Utils.AddPriorityCallback(MyMod.Name, CoopHUDplus.Callbacks.PRE_HEALTH_RENDER, -200, DeleteAllHearts)
@@ -29,22 +33,34 @@ CoopHUDplus.Utils.AddPriorityCallback(MyMod.Name, CoopHUDplus.Callbacks.PRE_HEAL
 # POST_PLAYER_RENDER
 Called after rendering all player information. 
 
-Provides:
-- The Player object containing all information regarding the player
-- Vector containing the origin for that player
-- Vector containing 1 or -1, -1 meaning the player was rendered with a mirror. E.g. Vector(1, -1) means Player 3 who is in the bottom left.
-
 | Value | Name | Function Args | Optional Args | Return Type |
 | ----- | ---- | ------------- | ------------- | ----------- |
-| 1 | POST_PLAYER_RENDER | (Player, Edges, EdgeMirrors) | - | void
+| 1 | POST_PLAYER_RENDER | (player_entity, player_number, edges, edge_multipliers) | - | void
 
 # PRE_HEALTH_RENDER
 Called before rendering a players health. 
 
-Provides:
-- The Health object containing all health information regarding the player
-- Player Entity (same as Official API)
+| Value | Name | Function Args | Optional Args | Return Type |
+| ----- | ---- | ------------- | ------------- | ----------- |
+| 2 | PRE_HEALTH_RENDER | (hearts, player_entity, player_number) | - | void
+
+# PRE_MISC_RENDER
+Called before rendering pickups, difficulty icon, and greed waves / machine jam percentage. 
 
 | Value | Name | Function Args | Optional Args | Return Type |
 | ----- | ---- | ------------- | ------------- | ----------- |
-| 2 | PRE_HEALTH_RENDER | (Health, PlayerEntity) | - | void
+| 3 | PRE_MISC_RENDER | (pickups, map, difficulty, greedJam) | - | void
+
+# PRE_STATS_RENDER
+Called before rendering a players stats. 
+
+| Value | Name | Function Args | Optional Args | Return Type |
+| ----- | ---- | ------------- | ------------- | ----------- |
+| 4 | PRE_STATS_RENDER | (stats, player_entity, player_number) | - | void
+
+# POST_HUD_RENDER
+Called after rendering the entire HUD. 
+
+| Value | Name | Function Args | Optional Args | Return Type |
+| ----- | ---- | ------------- | ------------- | ----------- |
+| 5 | POST_HUD_RENDER | (screen_size, screen_center) | - | void
