@@ -1,5 +1,5 @@
 New callbacks are always being added, if none of the available callbacks fit your needs please let me know by posting an Issue.
-Examples of almost all callbacks can be found in `coopHUDplus_compatabilities/`
+Examples of almost all callbacks can be found in `scripts/compatibilities/`
 
 # Registering a callback
 **`void CoopHUDplus.Utils.AddCallback(string ModID, Callback CallbackID, func CallbackFunction, additionalParams...)`**
